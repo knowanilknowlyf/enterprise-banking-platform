@@ -12,7 +12,7 @@ export default tseslint.config(
 
   ...tseslint.configs.recommended,
 
-  // Node.js globals for CommonJS configuration files here
+  // Node.js globals for CommonJS configuration files
   {
     files: ['**/*.cjs'],
     languageOptions: {
