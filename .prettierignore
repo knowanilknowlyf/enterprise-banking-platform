@@ -1,0 +1,10 @@
+
+node_modules
+dist
+coverage
+build
+.next
+.env
+.env.*
+package-lock.json
+*.log
