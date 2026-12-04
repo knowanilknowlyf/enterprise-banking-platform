@@ -1,0 +1,52 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    container_name: banking-mongodb
+    restart: unless-stopped
+
+    command: ['mongod', '--replSet', 'rs0', '--bind_ip_all']
+
+    ports:
+      - '127.0.0.1:27017:27017'
+
+    volumes:
+      - mongodb_data:/data/db
+
+    networks:
+      - banking-network
+
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: banking-redis
+    restart: unless-stopped
+
+    command: ['redis-server', '--appendonly', 'yes', '--appendfsync', 'everysec']
+
+    ports:
+      - '127.0.0.1:6379:6379'
+
+    volumes:
+      - redis_data:/data
+
+    networks:
+      - banking-network
+
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongodb_data:
+  redis_data:
+
+networks:
+  banking-network:
+    driver: bridge
