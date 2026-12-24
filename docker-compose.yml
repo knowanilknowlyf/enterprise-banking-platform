@@ -70,11 +70,38 @@ services:
       timeout: 5s
       retries: 5
 
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile.dev
+    container_name: banking-api
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env.docker
+    ports:
+      - '127.0.0.1:4000:4000'
+    volumes:
+      - .:/workspace
+      - api_node_modules:/workspace/node_modules
+    depends_on:
+      mongodb-primary:
+        condition: service_healthy
+      mongodb-secondary-1:
+        condition: service_healthy
+      mongodb-secondary-2:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - banking-network
+
 volumes:
   mongodb_primary_data:
   mongodb_secondary_1_data:
   mongodb_secondary_2_data:
   redis_data:
+  api_node_modules:
 
 networks:
   banking-network:

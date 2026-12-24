@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!.env.docker.example
 
 # Local application configuration
 *.local
@@ -39,3 +40,7 @@ test-results/
 # Temporary files
 tmp/
 temp/
+
+# Local secrets
+*.pem
+*.key

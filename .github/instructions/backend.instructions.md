@@ -1,6 +1,6 @@
 ***
 
-applyTo: "api/**/*.ts"
+applyTo: "apps/api/**/*.ts"
 ---
 
 # Backend Development Rules

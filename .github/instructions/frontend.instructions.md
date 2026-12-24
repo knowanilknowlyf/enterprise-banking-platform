@@ -1,6 +1,6 @@
 ***
 
-applyTo: "web/**/\*.tsx,web/**/*.ts"
+applyTo: "apps/web/**/\*.tsx,apps/web/**/*.ts"
 ---
 
 # Frontend Development Rules
