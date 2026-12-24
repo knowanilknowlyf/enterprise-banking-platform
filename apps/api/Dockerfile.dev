@@ -1,0 +1,17 @@
+
+FROM node:24-alpine
+
+WORKDIR /workspace
+
+# Copy workspace manifests and source required by npm workspaces.
+COPY package.json package-lock.json ./
+COPY apps/ ./apps/
+COPY packages/ ./packages/
+COPY tsconfig.base.json ./
+
+# Install the complete workspace dependency tree.
+RUN npm ci
+
+EXPOSE 4000
+
+CMD ["npm", "run", "dev", "--workspace=@banking/api"]
